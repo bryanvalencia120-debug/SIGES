@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGES | Gestión de Servicios</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">S</span>
+            <div>
+                <strong>SIGES</strong>
+                <small>Gestión de servicios</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENÚ PRINCIPAL</p>
+
+        <button class="nav-link active" data-section="inicio">▦ Inicio</button>
+        <button class="nav-link" data-section="usuarios">♙ Usuarios</button>
+        <button class="nav-link" data-section="solicitudes">▤ Solicitudes</button>
+        <button class="nav-link" data-section="seguimiento">◷ Seguimiento</button>
+        <button class="nav-link" data-section="reportes">▥ Reportes</button>
+
+        <div class="sidebar-bottom">
+            Proyecto académico
+            <small>Estructuras de Datos</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">SISTEMA DE ADMINISTRACIÓN</span>
+                <h1 id="page-title">Panel principal</h1>
+            </div>
+            <span class="status">● Sistema activo</span>
+        </header>
+
+        <!-- INICIO -->
+        <section id="inicio" class="section active">
+
+            <div class="welcome">
+                <div>
+                    <h2>¡Bienvenido a SIGES!</h2>
+                    <p>Administra usuarios, solicitudes y procesos de atención.</p>
+                </div>
+                <span class="welcome-mark">SIGES</span>
+            </div>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <small>Usuarios registrados</small>
+                    <strong id="stat-usuarios">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Solicitudes recibidas</small>
+                    <strong id="stat-solicitudes">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Pendientes</small>
+                    <strong id="stat-pendientes">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Finalizadas</small>
+                    <strong id="stat-finalizadas">0</strong>
+                </article>
+            </div>
+
+            <div class="panel">
+                <h3>Solicitudes recientes</h3>
+                <div id="recent-list"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Actividad reciente</h3>
+                <div id="activity-list">
+                    <p class="empty">Todavía no hay operaciones.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- USUARIOS -->
+        <section id="usuarios" class="section">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Administración de usuarios</h2>
+                    <p>Registra, consulta, modifica y elimina usuarios.</p>
+                </div>
+
+                <button class="btn btn-primary" id="new-user-btn">
+                    + Nuevo usuario
+                </button>
+            </div>
+
+            <div class="panel">
+                <input
+                    id="user-search"
+                    type="search"
+                    placeholder="Buscar por identificación o nombre..."
+                >
+
+                <div id="users-table"></div>
+            </div>
+
+        </section>
+
+        <!-- SOLICITUDES -->
+        <section id="solicitudes" class="section">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Gestión de solicitudes</h2>
+                    <p>Registra y organiza las solicitudes recibidas.</p>
+                </div>
+
+                <button class="btn btn-primary" id="new-request-btn">
+                    + Nueva solicitud
+                </button>
+            </div>
+
+            <div class="panel">
+                <input
+                    id="request-search"
+                    type="search"
+                    placeholder="Buscar solicitud..."
+                >
+
+                <select id="request-filter">
+                    <option value="">Todos los estados</option>
+                    <option>Pendiente</option>
+                    <option>En proceso</option>
+                    <option>Finalizada</option>
+                </select>
+
+                <div id="requests-table"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Cola de atención (Queue)</h3>
+                <p>Las solicitudes se atienden por orden de llegada.</p>
+
+                <strong id="queue-count">0 en espera</strong>
+
+                <button class="btn btn-secondary" id="attend-next-btn">
+                    Atender siguiente
+                </button>
+
+                <div id="queue-preview"></div>
+            </div>
+
+        </section>
+
+        <!-- SEGUIMIENTO -->
+        <section id="seguimiento" class="section">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Seguimiento y trazabilidad</h2>
+                    <p>Consulta avances y observaciones de cada solicitud.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <select id="tracking-request">
+                    <option value="">Selecciona una solicitud</option>
+                </select>
+
+                <div id="tracking-content"></div>
+            </div>
+
+        </section>
+
+        <!-- REPORTES -->
+        <section id="reportes" class="section">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Consultas y reportes</h2>
+                    <p>Resumen general de la organización.</p>
+                </div>
+
+                <button class="btn btn-secondary" id="export-btn">
+                    Exportar CSV
+                </button>
+            </div>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <small>Total usuarios</small>
+                    <strong id="report-users">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Total solicitudes</small>
+                    <strong id="report-requests">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Pendientes</small>
+                    <strong id="report-pending">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <small>Finalizadas</small>
+                    <strong id="report-done">0</strong>
+                </article>
+            </div>
+
+            <div class="panel">
+                <h3>Distribución por estado</h3>
+                <div id="report-bars"></div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- FORMULARIO USUARIOS -->
+<dialog id="user-dialog" class="modal">
+    <form id="user-form">
+
+        <h2 id="user-modal-title">Registrar usuario</h2>
+
+        <input type="hidden" id="user-edit-id">
+
+        <label>Identificación</label>
+        <input id="user-identification" required>
+
+        <label>Nombre completo</label>
+        <input id="user-name" required>
+
+        <label>Teléfono</label>
+        <input id="user-phone" required>
+
+        <label>Correo electrónico</label>
+        <input id="user-email" type="email" required>
+
+        <label>Tipo de usuario</label>
+        <select id="user-type">
+            <option>Usuario</option>
+            <option>Administrador</option>
+            <option>Funcionario</option>
+        </select>
+
+        <div class="modal-actions">
+            <button type="button" data-close="user-dialog">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Guardar</button>
+        </div>
+
+    </form>
+</dialog>
+
+<!-- FORMULARIO SOLICITUDES -->
+<dialog id="request-dialog" class="modal">
+    <form id="request-form">
+
+        <h2>Registrar solicitud</h2>
+
+        <label>Usuario solicitante</label>
+        <select id="request-user" required></select>
+
+        <label>Descripción</label>
+        <textarea id="request-description" required></textarea>
+
+        <label>Categoría</label>
+        <select id="request-category">
+            <option>Mantenimiento</option>
+            <option>Soporte técnico</option>
+            <option>Atención general</option>
+            <option>Otro</option>
+        </select>
+
+        <label>Prioridad</label>
+        <select id="request-priority">
+            <option>Baja</option>
+            <option selected>Media</option>
+            <option>Alta</option>
+            <option>Urgente</option>
+        </select>
+
+        <label>Responsable</label>
+        <input id="request-responsible" required>
+
+        <div class="modal-actions">
+            <button type="button" data-close="request-dialog">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Crear solicitud</button>
+        </div>
+
+    </form>
+</dialog>
+
+<!-- FORMULARIO SEGUIMIENTO -->
+<dialog id="tracking-dialog" class="modal">
+    <form id="tracking-form">
+
+        <h2>Agregar observación</h2>
+
+        <input type="hidden" id="tracking-id">
+
+        <label>Observación</label>
+        <textarea id="tracking-note" required></textarea>
+
+        <label>Nuevo estado</label>
+        <select id="tracking-status">
+            <option>Pendiente</option>
+            <option>En proceso</option>
+            <option>Finalizada</option>
+        </select>
+
+        <div class="modal-actions">
+            <button type="button" data-close="tracking-dialog">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Guardar avance</button>
+        </div>
+
+    </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<!-- ESTRUCTURAS -->
+<script src="Estructuras/Nodo.js"></script>
+<script src="Estructuras/ArrayList.js"></script>
+<script src="Estructuras/ListaEnlazada.js"></script>
+<script src="Estructuras/Cola.js"></script>
+<script src="Estructuras/Pila.js"></script>
+
+<!-- MODELOS -->
+<script src="Modelos/Usuario.js"></script>
+<script src="Modelos/Solicitud.js"></script>
+
+<!-- LÓGICA -->
+<script src="JS/Sistema.js"></script>
+<script src="JS/main.js"></script>
+
+</body>
+</html>
